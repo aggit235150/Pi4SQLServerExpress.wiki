@@ -1,0 +1,45 @@
+Welcome to the Pi4SQLServerExpress wiki!
+
+* Install Ubuntu 20.04 Server 
+https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
+Unfortunately Ubuntu 22 does not work with SQL Server Express, so we need to install Ubuntu 20.04 (the server OS is the official environment that will work on PI4, we will add a desktop GUI environment later).
+I used the raspberry pi imager : [Download & Instructions]. Make sure to choose the 64-bit Ubuntu 20.04 LTS Server to download to your SD card and I would also highly recommend you use the settings to add wifi information and username/password.
+
+find IP address from router
+enable ssh in download
+enable username and password
+in terminal ssh username@192.xxx.x.xxx
+*
+*https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-ubuntu?view=sql-server-ver16[Link to Directions]
+sudo apt-get update
+sudo apt install curl
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+sudo add-apt-repository "$(wget -qO- https://packages.microsoft.com/config/ubuntu/20.04/mssql-server-2022.list)"
+sudo apt-get update
+sudo apt-get install -y mssql-server
+## add password and choose edition
+sudo /opt/mssql/bin/mssql-conf setup
+
+* Add Desktop GUI Environment
+https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#5-install-a-desktop
+sudo apt update
+sudo apt upgrade
+sudo apt install kubuntu-desktop
+sudo reboot
+
+flavors: https://ubuntu.com/desktop/flavours
+
+
+https://sqlitebrowser.org/about/
+sudo apt install sqlitebrowser
+
+ufw allow 5901/tcp
+sudo apt install xfce4 xfce4-goodies tightvncserver
+#set password
+vncserver
+nano ~/.vnc/xstartup
+nano /etc/systemd/system/vncserver.service
+
+
+
+
